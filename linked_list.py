@@ -51,29 +51,67 @@ class LinkedList():
     
     def prepend(self, value):
         new_node = Node(value)
-        if self.length == 0:
+        # if not self.head:
+        #     self.head = new_node
+        #     self.tail = new_node
+        #     self.length = 1
+        #     return True
+        # temp = self.head
+        # self.head = new_node
+        # self.head.next = temp
+        # self.length += 1
+        # return True
+        if not self.head:
             self.head = new_node
             self.tail = new_node
-        temp = self.head
-        self.head = new_node
-        self.head.next = temp
+        else:
+            new_node.next = self.head
+            self.head = new_node
         self.length += 1
         return True
+    
+    def pop_first(self):
+        if self.length == 0:
+            return None
+        temp = self.head
+        self.head = self.head.next
+        temp.next = None
+        self.length -= 1
+        if self.length == 0:
+            self.tail = None
+        return temp
+        # elif self.length == 1:
+        #     temp = self.head
+        #     self.head = None
+        #     self.tail = None
+        # else:
+        #     temp = self.head
+        #     self.head = temp.next
+        # self.length -= 1
+        # return temp
             
             
 
-linked_list = LinkedList(4)
-linked_list.append_list(12)
-linked_list.append_list(20)
+link_list = LinkedList(10)
+link_list.print_list()
 
-print(linked_list.head.value)
-print(linked_list.tail.value)
-linked_list.print_list()
+link_list.pop_list()
+link_list.print_list()
 
-linked_list.pop_list()
-linked_list.print_list()
+link_list.prepend(5)
+link_list.print_list()
 
-linked_list.prepend(25)
-linked_list.print_list()
+link_list.prepend(7)
+link_list.print_list()
+
+link_list.prepend(9)
+link_list.print_list()
+
+link_list.append_list(11)
+link_list.print_list()
+
+print(link_list.pop_first())
+link_list.print_list()
+
 
 
