@@ -31,21 +31,23 @@ class LinkedList():
         return True
     
     def pop_list(self):
-        if not self.head:
+        result = None
+        if self.length == 0:
             print("Linked List is not found")
-            return False
-        elif self.head == self.tail:
+            return None
+        elif self.length == 1:
             self.head = None
             self.tail = None
         else:
             temp = self.head
             while temp.next != self.tail:
                 temp =temp.next
+            result = temp.next
             temp.next = None
             self.tail = temp
 
         self.length -=1
-        return True
+        return result
             
             
 
@@ -58,6 +60,10 @@ print(linked_list.tail.value)
 linked_list.print_list()
 
 linked_list.pop_list()
+linked_list.print_list()
+
 linked_list.pop_list()
+linked_list.print_list()
+
 linked_list.pop_list()
 linked_list.print_list()
