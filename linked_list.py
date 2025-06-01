@@ -48,6 +48,17 @@ class LinkedList():
 
         self.length -=1
         return result
+    
+    def prepend(self, value):
+        new_node = Node(value)
+        if self.length == 0:
+            self.head = new_node
+            self.tail = new_node
+        temp = self.head
+        self.head = new_node
+        self.head.next = temp
+        self.length += 1
+        return True
             
             
 
@@ -62,8 +73,7 @@ linked_list.print_list()
 linked_list.pop_list()
 linked_list.print_list()
 
-linked_list.pop_list()
+linked_list.prepend(25)
 linked_list.print_list()
 
-linked_list.pop_list()
-linked_list.print_list()
+
