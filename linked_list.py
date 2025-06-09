@@ -4,11 +4,12 @@ class Node():
         self.next = None
 
 class LinkedList():
-    def __init__(self, value):
-        new_node = Node(value)
-        self.head = new_node
-        self.tail = new_node
-        self.length = 1
+    def __init__(self, value = None):
+        self.head = None
+        self.tail = None
+        self.length = 0
+        if value is not None:
+            self.append(value)
     
     def print_list(self):
         values = []
@@ -19,7 +20,7 @@ class LinkedList():
         values.append("None")
         print("->".join(values))
     
-    def append_list(self, value):
+    def append(self, value):
         new_node = Node(value)
         if self.head:
             self.tail.next = new_node
@@ -111,7 +112,7 @@ class LinkedList():
         if index == 0:
             return self.prepend(value)
         if index == self.length:
-            return self.append_list(value)
+            return self.append(value)
         new_node = Node(value)
         temp = self.get(index-1)
         new_node.next =temp.next
@@ -170,86 +171,185 @@ class LinkedList():
         #         else:
         #             runner = runner.next
         #     current = current.next
+        # return True
+        
+    def partition_list(self, x):
+        if not self.head:
+            return LinkedList()
+        dump1 = Node(0)
+        dump2 = Node(0)
+        current = self.head
+        prev1 = dump1
+        prev2 = dump2
+        while current:
+            if current.value < x:
+                prev1.next = current
+                prev1 = prev1.next
+            else:
+                prev2.next = current
+                prev2 = prev2.next
+            current = current.next
+        prev2.next = None
+        
+        if not dump1.next:
+            self.head = dump2.next
+            return True
+        if dump2.next:
+           prev1.next = dump2.next
+           self.head = dump1.next
         return True
+    def reverse_between(self, start_index, end_index):
+        if self.length <= 1:
+            return
+        dummy = Node(0)
+        dummy.next = self.head
+        prev_node = dummy
+        for _ in range(start_index):
+            prev_node = prev_node.next
+        current = prev_node.next
+        for _ in range(end_index - start_index):
+            node_to_move = current.next
+            current.next = node_to_move.next
+            node_to_move.next = prev_node.next
+            prev_node.next = node_to_move
+        self.head = dummy.next
+    
+    def swap_pair(self):
+        if self.length <= 1:
+            return
+        dummy = Node(0)
+        dummy.next = self.head
+        prev = dummy
+        while prev.next and prev.next.next:
+            first = prev.next
+            second = first.next
+            
+            prev.next = second
+            first.next = second.next
+            second.next = first
+            
+            prev = first
+        
+        self.head = dummy.next
+            
+        
+        
+        
+        
+            
+        
+list_node = LinkedList(10)
+list_node.append(5)
+list_node.append(7)        
+list_node.append(9)        
+list_node.append(12)
+list_node.append(18)        
+list_node.append(3)        
+list_node.append(6)
+list_node.append(15)
+list_node.print_list()
+print("Swap list")
+list_node.swap_pair()
+list_node.print_list()
+list_node.append(17)
+
+list_node.print_list()
+# list_node.partition_list(10)
+# list_node.print_list()
+
+list_node.reverse_between(3,6)
+list_node.print_list()
+
+list_node.reverse_between(0,9)
+print("reverse full list")
+list_node.print_list()
+
+print("Swap list")
+list_node.swap_pair()
+list_node.print_list()
+        
+        
+        
+        
     
         
             
             
 
-link_list = LinkedList(10)
-link_list.print_list()
+# link_list = LinkedList(10)
+# link_list.print_list()
 
-link_list.pop_list()
-link_list.print_list()
+# link_list.pop_list()
+# link_list.print_list()
 
-print("Prepend method")
-link_list.prepend(5)
-link_list.print_list()
+# print("Prepend method")
+# link_list.prepend(5)
+# link_list.print_list()
 
-link_list.prepend(7)
-link_list.print_list()
+# link_list.prepend(7)
+# link_list.print_list()
 
-link_list.prepend(9)
-link_list.print_list()
+# link_list.prepend(9)
+# link_list.print_list()
 
-print("Append method")
-link_list.append_list(11)
-link_list.print_list()
+# print("Append method")
+# link_list.append(11)
+# link_list.print_list()
 
-print("Pop first method")
-print(link_list.pop_first().value)
-link_list.print_list()
+# print("Pop first method")
+# print(link_list.pop_first().value)
+# link_list.print_list()
 
-print("Get method")
-print(link_list.get(2).value)
+# print("Get method")
+# print(link_list.get(2).value)
 
-print("Set method")
-link_list.print_list()
-link_list.set_list(2, 20)
-link_list.print_list()
+# print("Set method")
+# link_list.print_list()
+# link_list.set_list(2, 20)
+# link_list.print_list()
 
-print("Insert node method")
-link_list.insert(2,9)
-link_list.print_list()
-link_list.insert(0,10)
-link_list.print_list()
-link_list.insert(5,32)
-link_list.print_list()
-print(link_list.insert(7,10))
-link_list.print_list()
+# print("Insert node method")
+# link_list.insert(2,9)
+# link_list.print_list()
+# link_list.insert(0,10)
+# link_list.print_list()
+# link_list.insert(5,32)
+# link_list.print_list()
+# print(link_list.insert(7,10))
+# link_list.print_list()
 
-print("Remove node method:")
-print(link_list.remove(3).value)
-link_list.print_list()
-print(link_list.remove(0).value)
-link_list.print_list()
-print(link_list.remove(3).value)
-link_list.print_list()
-print(link_list.remove(3))
+# print("Remove node method:")
+# print(link_list.remove(3).value)
+# link_list.print_list()
+# print(link_list.remove(0).value)
+# link_list.print_list()
+# print(link_list.remove(3).value)
+# link_list.print_list()
+# print(link_list.remove(3))
 
-print("Reverse node method:")
-link_list.reverse()
-link_list.print_list()
+# print("Reverse node method:")
+# link_list.reverse()
+# link_list.print_list()
 
-print("Remove Duplicates method")
-link_list.append_list(10)
-link_list.append_list(5)
-link_list.append_list(10)
-link_list.append_list(8)
-link_list.append_list(5)
-link_list.print_list()
-print(link_list.length)
-link_list.remove_duplicates()
-link_list.print_list()
-print(link_list.length)
+# print("Remove Duplicates method")
+# link_list.append(10)
+# link_list.append(5)
+# link_list.append(10)
+# link_list.append(8)
+# link_list.append(5)
+# link_list.print_list()
+# print(link_list.length)
+# link_list.remove_duplicates()
+# link_list.print_list()
+# print(link_list.length)
 
-print()
-ll = LinkedList(5)
-ll.append_list(5)
-ll.append_list(5)
-ll.print_list()
-ll.remove_duplicates()
-ll.print_list()
+# print()
+
+# print("before Partition")
+# link_list.print_list()
+# part_list = link_list.partition_list(10)
+# print("After Partition")
+# part_list.print_list()
 
 
 
