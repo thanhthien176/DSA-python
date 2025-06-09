@@ -26,28 +26,45 @@ class DoubleLinkedList:
     def pop(self):
         if self.length == 0:
             return None
+        
         temp = self.tail
-        self.tail = temp.prev
-        temp.prev = None
-        self.tail.next = None
-        self.length -= 1
-        if self.length == 0:
+        if self.length == 1:
             self.head = None
             self.tail = None
+        else:
+            self.tail = temp.prev
+            self.tail.next = None
+            temp.prev = None
+        self.length -= 1
         return temp
+    
+    def prepend(self, value):
+        new_node = Node(value)
+        if self.length == 0:
+            self.head = new_node
+            self.tail = new_node
+        else:
+            self.head.prev = new_node
+            new_node.next = self.head
+            self.head = new_node
+        self.length += 1
+        return True
+    
+
         
 
   
     def __str__(self):
         temp = self.head
-        str_list = "Head"
+        str_list = "None"
         while temp:
             str_list += "->" + str(temp.value)
             temp = temp.next
-        return str_list
+        return str_list+"->None"
         
 new_list = DoubleLinkedList(10)
 new_list.append(19)
-print(new_list.pop().value)
+new_list.prepend(23)
+
 
 print(new_list)
