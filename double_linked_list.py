@@ -112,12 +112,12 @@ class DoubleLinkedList:
         return str_list+"->None"
         
 new_list = DoubleLinkedList(10)
-# new_list.append(19)
-# new_list.prepend(23)
-# new_list.prepend(30)
-# new_list.prepend(25)
-# new_list.append(7)
-# new_list.append(11)
+new_list.append(19)
+new_list.prepend(23)
+new_list.prepend(30)
+new_list.prepend(25)
+new_list.append(7)
+new_list.append(11)
 new_list.pop()
 
 print(new_list)
