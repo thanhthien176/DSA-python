@@ -50,7 +50,32 @@ class DoubleLinkedList:
         self.length += 1
         return True
     
-
+    def pop_first(self):
+        if self.length == 0:
+            return None
+        temp = self.head
+        if self.length == 1:
+            self.head = None
+            self.tail = None
+        else:
+            self.head = temp.next
+            self.head.prev = None
+            temp.next = None
+        self.length -= 1
+        return temp
+    
+    def get(self, index):
+        if self.length == 0 or index >= self.length:
+            return None
+        if index >= self.length // 2:
+            temp = self.tail
+            for _ in range(self.length-1, index, -1):
+                temp = temp.prev
+        else:
+            temp = self.head
+            for _ in range(index):
+                temp = temp.next
+        return temp
         
 
   
@@ -65,6 +90,10 @@ class DoubleLinkedList:
 new_list = DoubleLinkedList(10)
 new_list.append(19)
 new_list.prepend(23)
-
+new_list.prepend(30)
+new_list.prepend(25)
 
 print(new_list)
+
+print(new_list.get(3).value)
+
