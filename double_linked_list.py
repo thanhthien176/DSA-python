@@ -85,10 +85,7 @@ class DoubleLinkedList:
         prev01 = dummy1
         prev02 = dummy2
         current = self.head
-        for _ in range(self.length):
-            next_node = current.next
-            current.next = None
-            current.prev = None
+        while current:
             if current.value < x:
                 prev01.next = current
                 current.prev = prev01
@@ -97,15 +94,14 @@ class DoubleLinkedList:
                 prev02.next = current
                 current.prev = prev02
                 prev02 = current
-            current = next_node
-        if dummy1.next:
-            self.head = dummy1.next
-            prev01.next = dummy2.next
-            if dummy2.next:
-                dummy2.next.prev = prev01
-        else:
-            self.head = dummy2.next
-        return True
+            current = current.next
+        prev01.next = dummy2.next    
+        self.head = dummy1.next
+        prev02.next = None
+        if dummy2.next:
+            dummy2.next.prev = prev01
+        self.head.prev = None
+            
   
     def __str__(self):
         temp = self.head
@@ -122,10 +118,11 @@ new_list = DoubleLinkedList(10)
 # new_list.prepend(25)
 # new_list.append(7)
 # new_list.append(11)
+new_list.pop()
 
 print(new_list)
 
-new_list.partition_list(31)
+new_list.partition_list(30)
 
 
 print(new_list)
