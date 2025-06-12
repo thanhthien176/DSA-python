@@ -77,7 +77,35 @@ class DoubleLinkedList:
                 temp = temp.next
         return temp
         
-
+    def partition_list(self, x):
+        if self.length <= 1:
+            return True
+        dummy1 = Node(0)
+        dummy2 = Node(0)
+        prev01 = dummy1
+        prev02 = dummy2
+        current = self.head
+        for _ in range(self.length):
+            next_node = current.next
+            current.next = None
+            current.prev = None
+            if current.value < x:
+                prev01.next = current
+                current.prev = prev01
+                prev01 = current
+            else:
+                prev02.next = current
+                current.prev = prev02
+                prev02 = current
+            current = next_node
+        if dummy1.next:
+            self.head = dummy1.next
+            prev01.next = dummy2.next
+            if dummy2.next:
+                dummy2.next.prev = prev01
+        else:
+            self.head = dummy2.next
+        return True
   
     def __str__(self):
         temp = self.head
@@ -88,12 +116,19 @@ class DoubleLinkedList:
         return str_list+"->None"
         
 new_list = DoubleLinkedList(10)
-new_list.append(19)
-new_list.prepend(23)
-new_list.prepend(30)
-new_list.prepend(25)
+# new_list.append(19)
+# new_list.prepend(23)
+# new_list.prepend(30)
+# new_list.prepend(25)
+# new_list.append(7)
+# new_list.append(11)
 
 print(new_list)
 
-print(new_list.get(3).value)
+new_list.partition_list(31)
+
+
+print(new_list)
+
+
 
