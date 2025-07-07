@@ -231,6 +231,11 @@ class LinkedList():
             prev = first
         
         self.head = dummy.next
+    
+    def sort_list(self):
+        
+                
+        return True
             
         
         
