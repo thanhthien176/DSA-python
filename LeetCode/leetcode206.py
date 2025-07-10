@@ -13,10 +13,7 @@ class LinkedList():
         temp = self.head
         while temp and temp.next:
             temp = temp.next
-        temp.next = Node(value)
-        
-
-        
+        temp.next = Node(value)        
         
     def __str__(self):
         temp = self.head
@@ -25,4 +22,17 @@ class LinkedList():
             str_list += '->' + str(temp.value)
             temp = temp.next
         return str_list
+
+def r_reverseLinkedList(head):
+    if head is None or head.next is None:
+        return head
+    
+    r_reverseLinkedList(head.next)
+    
+    head.next.next = head
+    head.next = None
+    return head
+
+
+    
         
